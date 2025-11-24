@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Books by Title</title>
+</head>
+<body>
+<form method="post" action="/results/booksbytitle">
+    {{ form.csrf_token }}
+    {{ form.title }}
+    <br />
+
+    {% if form.errors %}
+        <p>{{ form.errors.items() }}</p>
+    {% endif %}
+
+    <input type="submit" name="submitted" value="Search by Title"/>
+</form>
+</body>
+</html>
